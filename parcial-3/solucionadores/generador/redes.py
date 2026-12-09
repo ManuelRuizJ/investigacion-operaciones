@@ -2,7 +2,7 @@
 flujo máximo y ruta más corta como PL (Solver)."""
 from comun import *
 
-NN = 12   # nodos máximos
+NN = 20   # nodos máximos
 NA = 30   # arcos máximos
 B = GRANDE
 
@@ -47,7 +47,7 @@ def _flujo_max(nodos, arcos, s, t):
 
 
 def _nodos_y_arcos(ws, nodos, arcos, n_ref_cell="B4", col_peso="Distancia / costo", extra_cols=()):
-    """Tabla de nodos (A9:B20) y de arcos (D9:G38 + índices H, I). Devuelve dict de rangos."""
+    """Tabla de nodos (A9:B28) y de arcos (D9:G38 + índices H, I). Devuelve dict de rangos."""
     seccion(ws, "A7", "Nodos")
     head(ws, 8, 1, ["#", "Nombre"])
     for i in range(NN):
@@ -57,7 +57,7 @@ def _nodos_y_arcos(ws, nodos, arcos, n_ref_cell="B4", col_peso="Distancia / cost
     seccion(ws, "D7", "Arcos (una fila por conexión)")
     head(ws, 8, 4, ["#", "Desde", "Hasta", col_peso, *extra_cols, "idx desde", "idx hasta"])
     ci = 8 + len(extra_cols)  # columna de idx desde
-    dv = DataValidation(type="list", formula1="$B$9:$B$20", allow_blank=True)
+    dv = DataValidation(type="list", formula1=f"$B$9:$B${8 + NN}", allow_blank=True)
     ws.add_data_validation(dv)
     for k in range(NA):
         r = 9 + k
@@ -84,7 +84,7 @@ def generar(ruta):
     ws = hoja(wb, "Ruta mas corta", "Redes · Ruta más corta (todas las parejas, algoritmo de Floyd–Warshall con fórmulas)",
               "Ejemplo: Seervada Park (Hillier & Lieberman). Escribe nodos y arcos; elige origen y destino. Resultado = mismo que Dijkstra.")
     label(ws, "A4", "Número de nodos n:", bold=True)
-    calc(ws, "B4", '=COUNTA(B9:B20)', "0", res=True)
+    calc(ws, "B4", f'=COUNTA(B9:B{8 + NN})', "0", res=True)
     label(ws, "A5", "¿Red dirigida? (Sí/No)", bold=True)
     inp(ws, "B5", "No", center=True)
     lista(ws, "B5", ["No", "Sí"])
@@ -100,11 +100,11 @@ def generar(ruta):
     def dpos(k):  # esquina superior izquierda (fila) del bloque k
         return R0 + k * (NN + 2)
 
-    DC, NC = 2, 16  # columnas iniciales (B y P)
+    DC, NC = 2, 2 + NN + 2  # columnas iniciales de los bloques D y N
     for k in range(NN + 1):
         r0 = dpos(k)
         label(ws, f"A{r0}", f"D{k}" if k else "D0 (directas)", bold=True)
-        label(ws, f"O{r0}", f"N{k}", bold=True)
+        label(ws, f"{CL(NC - 1)}{r0}", f"N{k}", bold=True)
         for i in range(NN):
             for j in range(NN):
                 dref = f"{CL(DC + j)}{r0 + i}"
@@ -135,7 +135,7 @@ def generar(ruta):
     inp(ws, "L4", "O", center=True)
     label(ws, "K5", "Destino:", bold=True)
     inp(ws, "L5", "T", center=True)
-    dv = DataValidation(type="list", formula1="$B$9:$B$20", allow_blank=False)
+    dv = DataValidation(type="list", formula1=f"$B$9:$B${8 + NN}", allow_blank=False)
     ws.add_data_validation(dv)
     dv.add("L4")
     dv.add("L5")
@@ -145,7 +145,7 @@ def generar(ruta):
     label(ws, "M5", "idx", italic=True, color="808080")
 
     # Tabla de rutas desde el origen a cada nodo: pasos (área auxiliar columnas AD..AP)
-    PC0 = 30  # AD
+    PC0 = 12 + NN + 2  # a la derecha de la matriz de distancias
     seccion(ws, f"{CL(PC0)}7", "Pasos de cada ruta desde el origen (interno)")
     head(ws, 8, PC0, [f"p{m}" for m in range(NN + 1)])
     for j in range(NN):
@@ -173,27 +173,28 @@ def generar(ruta):
         calc(ws, f"M{r}", f'=IF({ok},IF(OR({dist}>={B},{cnt}<2),"—",INDEX({rg["names"]},INDEX({CL(PC0)}{pr}:{CL(PC0 + NN)}{pr},{cnt}-1))),"")', center=True)
         calc(ws, f"N{r}", f'=IF({ok},IF({dist}>={B},"Sin ruta",{txt}),"")')
         ws.merge_cells(f"N{r}:R{r}")
-    seccion(ws, "K26", "Resultado para el destino elegido")
-    label(ws, "K27", "Distancia mínima:", bold=True)
-    calc(ws, "L27", f'=IF(AND($N$4>0,$N$5>0),IF(INDEX({DF},$N$4,$N$5)>={B},"No hay ruta",INDEX({DF},$N$4,$N$5)),"Revisa origen/destino")', "#,##0.##", res=True)
-    label(ws, "K28", "Ruta:", bold=True)
-    calc(ws, "L28", f'=IF($N$5>0,INDEX($N$13:$N$24,$N$5),"")', res=True)
-    ws.merge_cells("L28:R28")
-    calc(ws, "K29", '="La ruta más corta de "&L4&" a "&L5&" mide "&L27&": "&L28', bold=False)
-    ws.merge_cells("K29:R29")
+    seccion(ws, "K6", "Resultado para el destino elegido")
+    label(ws, "K7", "Distancia mínima:", bold=True)
+    calc(ws, "L7", f'=IF(AND($N$4>0,$N$5>0),IF(INDEX({DF},$N$4,$N$5)>={B},"No hay ruta",INDEX({DF},$N$4,$N$5)),"Revisa origen/destino")', "#,##0.##", res=True)
+    label(ws, "K8", "Ruta:", bold=True)
+    calc(ws, "L8", f'=IF($N$5>0,INDEX($N$13:$N${12 + NN},$N$5),"")', res=True)
+    ws.merge_cells("L8:R8")
+    calc(ws, "K9", '="La ruta más corta de "&L4&" a "&L5&" mide "&L7&": "&L8', bold=False)
+    ws.merge_cells("K9:R9")
 
-    seccion(ws, "K31", "Matriz de distancias mínimas entre todos los pares")
+    RM = 13 + NN + 1  # matriz de todas las parejas, debajo de la tabla
+    seccion(ws, f"K{RM}", "Matriz de distancias mínimas entre todos los pares")
     for j in range(NN):
-        calc(ws, f"{CL(12 + j)}32", f'=IF({j + 1}<=$B$4,B{9 + j},"")', bold=True, center=True)
+        calc(ws, f"{CL(12 + j)}{RM + 1}", f'=IF({j + 1}<=$B$4,B{9 + j},"")', bold=True, center=True)
     for i in range(NN):
-        r = 33 + i
+        r = RM + 2 + i
         calc(ws, f"K{r}", f'=IF({i + 1}<=$B$4,B{9 + i},"")', bold=True, center=True)
         for j in range(NN):
             d = f"INDEX({DF},{i + 1},{j + 1})"
             calc(ws, f"{CL(12 + j)}{r}", f'=IF(AND({i + 1}<=$B$4,{j + 1}<=$B$4),IF({d}>={B},"∞",{d}),"")', "#,##0.##")
-    nota(ws, "K46", "Si hay empate entre dos rutas de la misma longitud se muestra una de ellas.")
+    nota(ws, f"K{RM + 2 + NN}", "Si hay empate entre dos rutas de la misma longitud se muestra una de ellas.")
     anchos(ws, {"A": 16, "B": 9, "C": 9, "D": 5, "E": 9, "F": 9, "G": 11, "H": 8, "I": 8, "J": 30, "K": 18, "L": 12, "M": 12})
-    for c in range(14, 28):
+    for c in range(14, 12 + NN):
         ws.column_dimensions[CL(c)].width = 8
     ws.column_dimensions["J"].width = 9
     for c in range(PC0, PC0 + NN + 1):
@@ -203,13 +204,13 @@ def generar(ruta):
     ws = hoja(wb, "Arbol expansion minima", "Redes · Árbol de expansión mínima (algoritmo de Prim con fórmulas)",
               "Ejemplo: Seervada Park (Hillier & Lieberman). Red NO dirigida. Cada paso agrega el arco más barato que une un nodo conectado con uno no conectado.")
     label(ws, "A4", "Número de nodos n:", bold=True)
-    calc(ws, "B4", '=COUNTA(B9:B20)', "0", res=True)
+    calc(ws, "B4", f'=COUNTA(B9:B{8 + NN})', "0", res=True)
     label(ws, "A5", "Nodo inicial:", bold=True)
     inp(ws, "B5", "O", center=True)
-    dv = DataValidation(type="list", formula1="$B$9:$B$20")
+    dv = DataValidation(type="list", formula1=f"$B$9:$B${8 + NN}")
     ws.add_data_validation(dv)
     dv.add("B5")
-    calc(ws, "C5", "=IFERROR(MATCH(B5,$B$9:$B$20,0),1)", "0")
+    calc(ws, "C5", f"=IFERROR(MATCH(B5,$B$9:$B${8 + NN},0),1)", "0")
     rg = _nodos_y_arcos(ws, NODOS, ARCOS_RC)
     F, T, W = rg["F"], rg["T"], rg["W"]
     Fc, Tc = CL(rg["ci"]), CL(rg["ci"] + 1)
@@ -251,12 +252,13 @@ def generar(ruta):
         calc(ws, f"M{r}", f'=IF({ok},INDEX($F$9:$F$38,{sel}),"")', center=True, res=True)
         calc(ws, f"N{r}", f'=IF({ok},INDEX($G$9:$G$38,{sel}),"")', "#,##0.##", res=True)
         calc(ws, f"O{r}", f'=IF({ok},SUM($N$5:N{r}),"")', "#,##0.##")
-    label(ws, "K17", "Costo total del árbol:", bold=True)
-    calc(ws, "N17", "=SUM(N5:N15)", "#,##0.##", res=True)
-    calc(ws, "K18", f'=IF(COUNTIF(L5:L15,"⚠ sin arco")>0,"⚠ La red no es conexa: no se pueden conectar todos los nodos","✓ Se conectan los "&$B$4&" nodos con "&($B$4-1)&" arcos y costo total "&N17)', res=True)
-    ws.merge_cells("K18:O18")
-    marcar_rojo(ws, "K18", 'LEFT($K$18,1)="⚠"')
-    nota(ws, "K19", "El costo total es el mismo con Kruskal o con cualquier nodo inicial.")
+    RT = 5 + NN  # fila del costo total
+    label(ws, f"K{RT}", "Costo total del árbol:", bold=True)
+    calc(ws, f"N{RT}", f"=SUM(N5:N{3 + NN})", "#,##0.##", res=True)
+    calc(ws, f"K{RT + 1}", f'=IF(COUNTIF(L5:L{3 + NN},"⚠ sin arco")>0,"⚠ La red no es conexa: no se pueden conectar todos los nodos","✓ Se conectan los "&$B$4&" nodos con "&($B$4-1)&" arcos y costo total "&N{RT})', res=True)
+    ws.merge_cells(f"K{RT + 1}:O{RT + 1}")
+    marcar_rojo(ws, f"K{RT + 1}", f'LEFT($K${RT + 1},1)="⚠"')
+    nota(ws, f"K{RT + 2}", "El costo total es el mismo con Kruskal o con cualquier nodo inicial.")
     anchos(ws, {"A": 14, "B": 9, "C": 9, "D": 5, "E": 9, "F": 9, "G": 11, "H": 8, "I": 8, "J": 30, "K": 8, "L": 10, "M": 10, "N": 10, "O": 11})
     for c in range(EC0, EC0 + NN):
         ws.column_dimensions[CL(c)].width = 7
@@ -297,25 +299,26 @@ def generar(ruta):
         calc(ws, f"O{r}", f'=IF({nm}="",0,SUMIF($F$9:$F$38,{nm},$H$9:$H$38)+IF({nm}=$B$4,$Q$4,0))', "#,##0.##")
         calc(ws, f"P{r}", f'=IF({nm}="",0,SUMIF($E$9:$E$38,{nm},$H$9:$H$38)+IF({nm}=$B$5,$Q$4,0))', "#,##0.##")
         calc(ws, f"Q{r}", f"=O{r}-P{r}", "#,##0.##")
-    marcar_rojo(ws, "Q8:Q19", "ABS(Q8)>0.000001")
-    calc(ws, "N21", '=IF(AND(COUNTIF(L9:L38,"⚠")=0,SUMPRODUCT(ABS(Q8:Q19))<0.000001),"✓ Flujo factible: el flujo máximo es "&Q4,"⚠ La solución actual NO es factible: corre Solver")', res=True)
-    ws.merge_cells("N21:T21")
-    seccion(ws, "N23", "Cómo resolver con Solver")
+    QL = 7 + NN  # última fila del balance
+    marcar_rojo(ws, f"Q8:Q{QL}", "ABS(Q8)>0.000001")
+    calc(ws, f"N{QL + 2}", f'=IF(AND(COUNTIF(L9:L38,"⚠")=0,SUMPRODUCT(ABS(Q8:Q{QL}))<0.000001),"✓ Flujo factible: el flujo máximo es "&Q4,"⚠ La solución actual NO es factible: corre Solver")', res=True)
+    ws.merge_cells(f"N{QL + 2}:T{QL + 2}")
+    seccion(ws, f"N{QL + 4}", "Cómo resolver con Solver")
     pasos = [
         "1) Escribe nodos, fuente, sumidero, arcos y capacidades. Pon 0 en todos los flujos (columna H) y en Q4.",
         "EXCEL: Datos → Solver (si no aparece: Archivo → Opciones → Complementos → Solver).",
         "   • Establecer objetivo: $Q$4   → Para: Máx",
         "   • Cambiando las celdas: $H$9:$H$38;$Q$4",
-        "   • Restricciones:  $H$9:$H$38 <= $G$9:$G$38   y   $Q$8:$Q$19 = 0",
+        f"   • Restricciones:  $H$9:$H$38 <= $G$9:$G$38   y   $Q$8:$Q${QL} = 0",
         "   • Marca 'Convertir variables sin restricciones en no negativas' y método 'Simplex LP' → Resolver.",
         "LIBREOFFICE: Herramientas → Solver.",
         "   • Celda objetivo $Q$4, Máximo; Cambiando celdas $H$9:$H$38;$Q$4",
-        "   • Condiciones: $H$9:$H$38 <= $G$9:$G$38 ; $Q$8:$Q$19 = 0",
+        f"   • Condiciones: $H$9:$H$38 <= $G$9:$G$38 ; $Q$8:$Q${QL} = 0",
         "   • Opciones: motor lineal, 'Asumir variables no negativas' → Resolver.",
         "Nota: deja vacías (sin capacidad) las filas de arcos que no uses; su flujo queda en 0.",
     ]
     for k, p in enumerate(pasos):
-        label(ws, f"N{24 + k}", p, size=9)
+        label(ws, f"N{QL + 5 + k}", p, size=9)
     anchos(ws, {"A": 18, "B": 9, "C": 3, "D": 5, "E": 9, "F": 9, "G": 11, "H": 13, "I": 8, "J": 8, "K": 30, "L": 12, "M": 3,
                 "N": 12, "O": 10, "P": 10, "Q": 12})
 
@@ -351,23 +354,24 @@ def generar(ruta):
         calc(ws, f"P{r}", f'=IF({nm}="","",{nm})', center=True, bold=True)
         calc(ws, f"Q{r}", f'=IF({nm}="",0,SUMIF($E$9:$E$38,{nm},$H$9:$H$38)+SUMIF($F$9:$F$38,{nm},$I$9:$I$38)-SUMIF($F$9:$F$38,{nm},$H$9:$H$38)-SUMIF($E$9:$E$38,{nm},$I$9:$I$38))', "0.##")
         calc(ws, f"R{r}", f'=IF({nm}="",0,IF({nm}=$B$4,1,IF({nm}=$B$5,-1,0)))', "0")
-    marcar_rojo(ws, "Q8:Q19", "ABS(Q8-R8)>0.000001")
-    calc(ws, "P21", '=IF(SUMPRODUCT(ABS(Q8:Q19-R8:R19))<0.000001,"✓ Balance correcto. Arcos usados: los que tienen x = 1. Distancia = "&S4,"⚠ Balance incorrecto: corre Solver")', res=True)
-    ws.merge_cells("P21:V21")
-    seccion(ws, "P23", "Solver")
+    QL = 7 + NN
+    marcar_rojo(ws, f"Q8:Q{QL}", "ABS(Q8-R8)>0.000001")
+    calc(ws, f"P{QL + 2}", f'=IF(SUMPRODUCT(ABS(Q8:Q{QL}-R8:R{QL}))<0.000001,"✓ Balance correcto. Arcos usados: los que tienen x = 1. Distancia = "&S4,"⚠ Balance incorrecto: corre Solver")', res=True)
+    ws.merge_cells(f"P{QL + 2}:V{QL + 2}")
+    seccion(ws, f"P{QL + 4}", "Solver")
     pasos = [
         "Objetivo: $S$4 → Mín.   Cambiando: $H$9:$I$38",
-        "Restricciones: $Q$8:$Q$19 = $R$8:$R$19 ;  $I$9:$I$38 <= $N$9:$N$38 ;  $H$9:$I$38 <= 1",
+        f"Restricciones: $Q$8:$Q${QL} = $R$8:$R${QL} ;  $I$9:$I$38 <= $N$9:$N$38 ;  $H$9:$I$38 <= 1",
         "No negativas, Simplex LP (Excel) o motor lineal (LibreOffice).",
         "Arcos sin usar: deja vacía la distancia (vale 0) pero también su 'Desde/Hasta', o bórralos.",
     ]
     for k, p in enumerate(pasos):
-        label(ws, f"P{24 + k}", p, size=9)
+        label(ws, f"P{QL + 5 + k}", p, size=9)
     anchos(ws, {"A": 12, "B": 9, "C": 10, "D": 5, "E": 9, "F": 9, "G": 11, "H": 12, "I": 12, "J": 8, "K": 8, "L": 30, "M": 3,
                 "N": 10, "O": 3, "P": 12, "Q": 12, "R": 11})
 
     inicio(wb, "Solucionador · Modelos de redes",
-           "Ruta más corta y árbol de expansión mínima se resuelven automáticamente con fórmulas (hasta 12 nodos y 30 arcos). "
+           "Ruta más corta y árbol de expansión mínima se resuelven automáticamente con fórmulas (hasta 20 nodos y 30 arcos). "
            "Flujo máximo (y la ruta más corta como PL) quedan formulados como programación lineal listos para Solver.",
            [("Ruta mas corta", "Floyd–Warshall: distancia y ruta entre cualquier par; tabla desde el origen (como Dijkstra)."),
             ("Arbol expansion minima", "Prim paso a paso: arcos elegidos, costo total."),
