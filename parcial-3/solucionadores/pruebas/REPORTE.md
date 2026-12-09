@@ -1,4 +1,4 @@
-# Reporte de pruebas de los solucionadores (23/11/2026)
+# Reporte de pruebas de los solucionadores (02/12/2026)
 
 Se resolvieron **67 ejercicios publicados** con una copia de los libros (carpeta `pruebas/copias/`) y se compararon **325 resultados** contra la respuesta de la fuente.
 
@@ -392,7 +392,8 @@ Libro / hoja: `2_Colas.xlsx` → `Comparar servidores` · copia: `copias/Colas/Q
 ### ✅ I1 — Ej. 2 Bebidas Nacionales (EOQ, H = 25% de $8)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 4 Inventarios determinísticos — academia.utp.ac.pa/sites/default/files/docente/541/l4_modelos_de_inventario_deterministico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I1.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I1.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -405,7 +406,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I1.xl
 ### ✅ I2 — Ej. 3 Carcasas para bomba (EOQ)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 4 Inventarios determinísticos — academia.utp.ac.pa/sites/default/files/docente/541/l4_modelos_de_inventario_deterministico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I2.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I2.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -418,7 +420,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I2.xl
 ### ✅ I3 — Problema resuelto 6-1 Patterson Electronics (EOQ)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I3.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I3.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -429,7 +432,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I3.xl
 ### ✅ I4 — Problema resuelto 6-4 F.W. Harris: punto de reorden (d=25/día, L=20)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I4.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I4.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -438,7 +442,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `EOQ` · copia: `copias/Inventarios/I4.xl
 ### ≈ I5 — Ej. 6 Compañía de radio con faltantes planeados
 
 Fuente: R. Caballero, UTP Panamá, Lectura 4 Inventarios determinísticos — academia.utp.ac.pa/sites/default/files/docente/541/l4_modelos_de_inventario_deterministico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `EOQ faltantes` · copia: `copias/Inventarios/I5.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `EOQ faltantes` · copia: `copias/Inventarios/I5.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -451,7 +456,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `EOQ faltantes` · copia: `copias/Inventa
 ### ✅ I6 — Ej. 7 Autos de juguete (Brass Department Store)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 4 Inventarios determinísticos — academia.utp.ac.pa/sites/default/files/docente/541/l4_modelos_de_inventario_deterministico.pdf / Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `3_Inventarios.xlsx` → `Descuentos` · copia: `copias/Inventarios/I6.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Descuentos` · copia: `copias/Inventarios/I6.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -468,7 +474,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Descuentos` · copia: `copias/Inventario
 ### ✅ I7 — Problema resuelto 6-3 Distribuidores Dorsey (5% de descuento desde 300)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `3_Inventarios.xlsx` → `Descuentos` · copia: `copias/Inventarios/I7.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Descuentos` · copia: `copias/Inventarios/I7.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -481,7 +488,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Descuentos` · copia: `copias/Inventario
 ### ✅ I8 — Ej. 4 Jabón de tocador (POQ, capacidad 60,000/año)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 4 Inventarios determinísticos — academia.utp.ac.pa/sites/default/files/docente/541/l4_modelos_de_inventario_deterministico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I8.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I8.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -492,7 +500,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I8.xl
 ### ✅ I9 — Ej. 5 Brown Manufacturing (POQ, d=60, p=80)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 4 Inventarios determinísticos — academia.utp.ac.pa/sites/default/files/docente/541/l4_modelos_de_inventario_deterministico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I9.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I9.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -503,7 +512,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I9.xl
 ### ✅ I10 — Problema resuelto 6-2 Flemming Accessories (POQ)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I10.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I10.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -512,7 +522,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `POQ` · copia: `copias/Inventarios/I10.x
 ### ≈ I11 — Ej. 1 Hospital Regional: equipos código azul (5% de faltantes)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Revision continua` · copia: `copias/Inventarios/I11.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Revision continua` · copia: `copias/Inventarios/I11.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -522,7 +533,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Revision continua` · copia: `copias/Inv
 ### ≈ I12 — Problema resuelto 6-5 Thayer & Thaht (96% de servicio)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `3_Inventarios.xlsx` → `Revision continua` · copia: `copias/Inventarios/I12.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Revision continua` · copia: `copias/Inventarios/I12.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -533,7 +545,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Revision continua` · copia: `copias/Inv
 ### ✅ I13 — Ej. 4 Revisión periódica: nivel de reposición con 1% de agotamiento
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Revision periodica` · copia: `copias/Inventarios/I13.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Revision periodica` · copia: `copias/Inventarios/I13.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -542,7 +555,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Revision periodica` · copia: `copias/In
 ### ✅ I14 — Ej. 3 Car Rental: autos grandes para el fin de semana
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I14.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I14.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -552,7 +566,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventario
 ### ≈ I15a — Ej. 4 Limonada de Don (Lunes-Viernes)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I15a.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I15a.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -562,7 +577,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventario
 ### ≈ I15b — Ej. 4 Limonada de Don (Sábado)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I15b.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I15b.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -572,7 +588,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventario
 ### ≈ I15c — Ej. 4 Limonada de Don (Domingo)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I15c.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I15c.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -582,7 +599,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventario
 ### ✅ I16 — Ej. 5 Zapatería con demanda uniforme 350–650
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I16.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I16.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -591,7 +609,8 @@ Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventario
 ### ✅ I17 — Ej. 6 Muffins (uniforme 30–50 y normal μ=40, σ=5)
 
 Fuente: R. Caballero, UTP Panamá, Lectura 5 Inventarios probabilísticos — academia.utp.ac.pa/sites/default/files/docente/541/05_modelos_de_inventario_probabilistico.pdf  
-Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I17.xlsx`
+Libro / hoja: `3_Inventarios.xlsx` → `Un periodo` · copia: `copias/Inventarios/I17.xlsx`  
+Errores de fórmula en la copia: 2
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -657,7 +676,8 @@ Libro / hoja: `4_Redes.xlsx` → `Arbol expansion minima` · copia: `copias/Rede
 ### ✅ N5 — Tema 1 #2: flujo máximo de AI a GT (Solver)
 
 Fuente: Presentaciones/problemas-resueltos-de-investigación-de-operaciones.pdf (tu carpeta)  
-Libro / hoja: `4_Redes.xlsx` → `Flujo maximo` · copia: `copias/Redes/N5.xlsx`
+Libro / hoja: `4_Redes.xlsx` → `Flujo maximo` · copia: `copias/Redes/N5.xlsx`  
+Solver: éxito, 31 variables, 50 restricciones
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -667,7 +687,8 @@ Libro / hoja: `4_Redes.xlsx` → `Flujo maximo` · copia: `copias/Redes/N5.xlsx`
 ### ✅ N6 — Problema resuelto 11-2 PetroChem (Solver; capacidades por sentido según la figura 11.17)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `4_Redes.xlsx` → `Flujo maximo` · copia: `copias/Redes/N6.xlsx`
+Libro / hoja: `4_Redes.xlsx` → `Flujo maximo` · copia: `copias/Redes/N6.xlsx`  
+Solver: éxito, 31 variables, 50 restricciones
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -677,7 +698,8 @@ Libro / hoja: `4_Redes.xlsx` → `Flujo maximo` · copia: `copias/Redes/N6.xlsx`
 ### ✅ N7 — Tema 1 #1 resuelto como PL con Solver
 
 Fuente: Presentaciones/problemas-resueltos-de-investigación-de-operaciones.pdf (tu carpeta)  
-Libro / hoja: `4_Redes.xlsx` → `Ruta corta PL` · copia: `copias/Redes/N7.xlsx`
+Libro / hoja: `4_Redes.xlsx` → `Ruta corta PL` · copia: `copias/Redes/N7.xlsx`  
+Solver: éxito, 60 variables, 110 restricciones
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -687,7 +709,8 @@ Libro / hoja: `4_Redes.xlsx` → `Ruta corta PL` · copia: `copias/Redes/N7.xlsx
 ### ✅ N8 — Problema resuelto 11-3 resuelto como PL con Solver
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `4_Redes.xlsx` → `Ruta corta PL` · copia: `copias/Redes/N8.xlsx`
+Libro / hoja: `4_Redes.xlsx` → `Ruta corta PL` · copia: `copias/Redes/N8.xlsx`  
+Solver: éxito, 60 variables, 110 restricciones
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -862,7 +885,8 @@ Libro / hoja: `5_PERT_CPM.xlsx` → `PERT` · copia: `copias/PERTCPM/P10.xlsx`
 ### ✅ P11 — General Foundry: acelerar a 14 semanas (Solver)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `5_PERT_CPM.xlsx` → `Compresion` · copia: `copias/PERTCPM/P11.xlsx`
+Libro / hoja: `5_PERT_CPM.xlsx` → `Compresion` · copia: `copias/PERTCPM/P11.xlsx`  
+Solver: éxito, 60 variables, 960 restricciones
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
@@ -873,7 +897,8 @@ Libro / hoja: `5_PERT_CPM.xlsx` → `Compresion` · copia: `copias/PERTCPM/P11.x
 ### ✅ P12 — General Foundry: acelerar a 12 semanas (Solver)
 
 Fuente: Render, Stair & Hanna, Métodos cuantitativos para los negocios (libros/ de tu carpeta)  
-Libro / hoja: `5_PERT_CPM.xlsx` → `Compresion` · copia: `copias/PERTCPM/P12.xlsx`
+Libro / hoja: `5_PERT_CPM.xlsx` → `Compresion` · copia: `copias/PERTCPM/P12.xlsx`  
+Solver: éxito, 60 variables, 960 restricciones
 
 | Dato | Publicado | Solucionador | | Nota |
 |---|---|---|---|---|
