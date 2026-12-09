@@ -594,7 +594,7 @@ A_R112 = [("1", "2", 4), ("1", "5", 5), ("5", "1", 1), ("1", "3", 8), ("2", "4",
 def red(hoja, nodos, arcos, extra=None):
     def f(wb):
         ws = wb[hoja]
-        limpiar(ws, 9, 2, 20, 2)
+        limpiar(ws, 9, 2, 28, 2)
         limpiar(ws, 9, 5, 38, 7)
         for i, n in enumerate(nodos):
             ws.cell(9 + i, 2).value = n
@@ -606,13 +606,13 @@ def red(hoja, nodos, arcos, extra=None):
 
 
 def ruta_txt(wb):
-    return wb["Ruta mas corta"]["L28"].value
+    return wb["Ruta mas corta"]["L8"].value
 
 
 def dist_nodo(nodo):
     def f(wb):
         ws = wb["Ruta mas corta"]
-        for r in range(13, 25):
+        for r in range(13, 33):
             if str(ws.cell(r, 11).value) == nodo:
                 return ws.cell(r, 12).value
     return f
@@ -620,45 +620,45 @@ def dist_nodo(nodo):
 
 ej("N1", "Redes", RD, "Ruta mas corta", F_LOCAL, "Tema 1 #1: ruta más corta de O a T (11 nodos)",
    red("Ruta mas corta", N_LOCAL, A_LOCAL_RC, {"B5": "No", "L4": "O", "L5": "T"}),
-   [("Distancia mínima", C("Ruta mas corta", "L27"), "17"), ("Ruta", ruta_txt, "O-C-F-G-T"),
+   [("Distancia mínima", C("Ruta mas corta", "L7"), "17"), ("Ruta", ruta_txt, "O-C-F-G-T"),
     ("Distancia a A", dist_nodo("A"), "4"), ("a B", dist_nodo("B"), "3"), ("a C", dist_nodo("C"), "6"), ("a D", dist_nodo("D"), "7"),
     ("a E", dist_nodo("E"), "9"), ("a F", dist_nodo("F"), "8"), ("a G", dist_nodo("G"), "10"), ("a H", dist_nodo("H"), "11"),
     ("a I", dist_nodo("I"), "14")])
 
 ej("N2", "Redes", RD, "Ruta mas corta", F_RENDER, "Problema resuelto 11-3 Leadville → Dillon",
    red("Ruta mas corta", N_R113, A_R113, {"B5": "No", "L4": "1", "L5": "7"}),
-   [("Distancia mínima", C("Ruta mas corta", "L27"), "32"), ("Ruta", ruta_txt, "1-2-3-6-7"),
+   [("Distancia mínima", C("Ruta mas corta", "L7"), "32"), ("Ruta", ruta_txt, "1-2-3-6-7"),
     ("Distancia a 2", dist_nodo("2"), "8"), ("a 3", dist_nodo("3"), "14"), ("a 4", dist_nodo("4"), "18"),
     ("a 5", dist_nodo("5"), "22"), ("a 6", dist_nodo("6"), "26")])
 
 ej("N3", "Redes", RD, "Arbol expansion minima", F_LOCAL, "Tema 1 #3: líneas telefónicas en 5 subdivisiones",
    red("Arbol expansion minima", N_LOCAL_MST, A_LOCAL_MST, {"B5": "1"}),
-   [("Longitud mínima (km)", C("Arbol expansion minima", "N17"), "15")])
+   [("Longitud mínima (km)", C("Arbol expansion minima", "N25"), "15")])
 
 ej("N4", "Redes", RD, "Arbol expansion minima", F_RENDER, "Problema resuelto 11-1 Granja de Roxie LaMothe",
    red("Arbol expansion minima", N_R111, A_R111, {"B5": "1"}),
-   [("Distancia total", C("Arbol expansion minima", "N17"), "67"),
+   [("Distancia total", C("Arbol expansion minima", "N25"), "67"),
     ("Arcos elegidos", lambda wb: {"-".join(sorted([str(wb["Arbol expansion minima"].cell(r, 12).value), str(wb["Arbol expansion minima"].cell(r, 13).value)]))
                                    for r in range(5, 12)}, {"1-3", "1-2", "1-4", "4-7", "6-7", "6-8", "5-6"})])
 
 FLUJO = dict(hoja="Flujo maximo", objetivo="Q4", maximizar=True, variables=["H9:H38", "Q4"],
-             restricciones=[["H9:H38", "<=", "G9:G38"], ["Q8:Q19", "=", 0]])
+             restricciones=[["H9:H38", "<=", "G9:G38"], ["Q8:Q27", "=", 0]])
 ej("N5", "Redes", RD, "Flujo maximo", F_LOCAL, "Tema 1 #2: flujo máximo de AI a GT (Solver)",
    red("Flujo maximo", N_LOCAL_FM, A_LOCAL_FM, {"B4": "AI", "B5": "GT"}),
-   [("Flujo máximo", C("Flujo maximo", "Q4"), "9"), ("Verificación", C("Flujo maximo", "N21"), "✓")], solver=FLUJO)
+   [("Flujo máximo", C("Flujo maximo", "Q4"), "9"), ("Verificación", C("Flujo maximo", "N29"), "✓")], solver=FLUJO)
 
 ej("N6", "Redes", RD, "Flujo maximo", F_RENDER, "Problema resuelto 11-2 PetroChem (Solver; capacidades por sentido según la figura 11.17)",
    red("Flujo maximo", N_R113, A_R112, {"B4": "1", "B5": "7"}),
-   [("Flujo máximo (miles de galones)", C("Flujo maximo", "Q4"), "10"), ("Verificación", C("Flujo maximo", "N21"), "✓")], solver=FLUJO)
+   [("Flujo máximo (miles de galones)", C("Flujo maximo", "Q4"), "10"), ("Verificación", C("Flujo maximo", "N29"), "✓")], solver=FLUJO)
 
 RPL = dict(hoja="Ruta corta PL", objetivo="S4", maximizar=False, variables=["H9:I38"],
-           restricciones=[["Q8:Q19", "=", "R8:R19"], ["I9:I38", "<=", "N9:N38"], ["H9:I38", "<=", 1]])
+           restricciones=[["Q8:Q27", "=", "R8:R27"], ["I9:I38", "<=", "N9:N38"], ["H9:I38", "<=", 1]])
 ej("N7", "Redes", RD, "Ruta corta PL", F_LOCAL, "Tema 1 #1 resuelto como PL con Solver",
    red("Ruta corta PL", N_LOCAL, A_LOCAL_RC, {"B4": "O", "B5": "T", "D4": "No"}),
-   [("Distancia mínima", C("Ruta corta PL", "S4"), "17"), ("Verificación", C("Ruta corta PL", "P21"), "✓")], solver=RPL)
+   [("Distancia mínima", C("Ruta corta PL", "S4"), "17"), ("Verificación", C("Ruta corta PL", "P29"), "✓")], solver=RPL)
 ej("N8", "Redes", RD, "Ruta corta PL", F_RENDER, "Problema resuelto 11-3 resuelto como PL con Solver",
    red("Ruta corta PL", N_R113, A_R113, {"B4": "1", "B5": "7", "D4": "No"}),
-   [("Distancia mínima", C("Ruta corta PL", "S4"), "32"), ("Verificación", C("Ruta corta PL", "P21"), "✓")], solver=RPL)
+   [("Distancia mínima", C("Ruta corta PL", "S4"), "32"), ("Verificación", C("Ruta corta PL", "P29"), "✓")], solver=RPL)
 
 # ================================================================== PERT / CPM
 PC = "5_PERT_CPM.xlsx"
